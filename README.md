@@ -1,8 +1,35 @@
-# Welcome to your Expo app 👋
+﻿# Notes App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A simple mobile Notes app built with Expo, React Native, Expo Router, and TypeScript.
 
-## Get started
+## Overview
+
+This project demonstrates a polished note-taking UI with:
+
+- Notes list with preview cards
+- Search by note title
+- Add new notes with title and content
+- Light/dark theme support with manual override
+- Responsive layout for phones and tablets
+
+Notes are stored in component state and seeded with sample note data.
+
+## App preview
+
+![App screenshot](./assets/images/screen.jpeg)
+
+> Replace the image path above with your own screenshot file.
+
+## Built with
+
+- Expo
+- Expo Router
+- React Native
+- TypeScript
+- React Navigation
+- Expo Image and Expo Splash Screen
+
+## Getting started
 
 1. Install dependencies
 
@@ -10,47 +37,51 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Start the Expo development server
 
    ```bash
-   npx expo start
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
+3. Launch the app
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   ```bash
+   npm run android
+   npm run ios
+   npm run web
+   ```
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Project structure
 
-## Get a fresh project
+- `src/app/index.tsx` — main Notes screen and note editor UI
+- `src/app/_layout.tsx` — Expo Router root layout
+- `app.json` — Expo app configuration
 
-When you're ready, run:
+## Usage
 
-```bash
-npm run reset-project
-```
+- Browse the existing notes on the home screen.
+- Use the search field to filter notes by title.
+- Tap **Add New Note** to open the editor.
+- Enter a title and content, then save to add a new note.
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Notes
 
-### Other setup steps
+- Notes are stored locally in state and do not persist across reloads.
+- The UI adapts automatically to light/dark mode and different screen sizes.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Scripts
+
+- `npm start` — start the Expo development server
+- `npm run android` — run on Android
+- `npm run ios` — run on iOS
+- `npm run web` — run in the browser
+- `npm run lint` — run Expo linting
 
 ## Learn more
 
-To learn more about developing your project with Expo, look at the following resources:
+- https://docs.expo.dev
+- https://docs.expo.dev/router/introduction/
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+> Mobile Notes app built with Expo and TypeScript.

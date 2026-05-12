@@ -47,30 +47,7 @@ const initialNotes = [
     content:
       "Discuss mobile UI improvements and animation ideas for onboarding.",
     date: "12 May 2026",
-  },
-
-  {
-    id: "2",
-    title: "Shopping List",
-    content: "Milk, Coffee, Bread, Keyboard, Monitor Stand.",
-    date: "11 May 2026",
-  },
-
-  {
-    id: "3",
-    title: "App Ideas",
-    content:
-      "Build a modern productivity app with dark mode and cloud sync.",
-    date: "10 May 2026",
-  },
-
-  {
-    id: "4",
-    title: "Daily Journal",
-    content:
-      "Today I focused on improving React Native layouts and responsive UI.",
-    date: "09 May 2026",
-  },
+  }
 ];
 
 export default function App() {
@@ -87,6 +64,9 @@ export default function App() {
 
   const [showEditor, setShowEditor] =
     useState(false);
+
+  const [editingId, setEditingId] =
+    useState<string | null>(null);
 
   const [notes, setNotes] =
     useState(initialNotes);
@@ -115,26 +95,54 @@ export default function App() {
   const saveNote = () => {
     if (!title || !content) return;
 
-    const newNote = {
-      id: Date.now().toString(),
-      title,
-      content,
-      date: new Date().toLocaleDateString(
-        "en-GB",
-        {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-        }
-      ),
-    };
+    if (editingId) {
+      // UPDATE NOTE
+      const updatedNotes = notes.map((note) =>
+        note.id === editingId
+          ? {
+              ...note,
+              title,
+              content,
+            }
+          : note
+      );
 
-    setNotes([newNote, ...notes]);
+      setNotes(updatedNotes);
+
+      setEditingId(null);
+    } else {
+      // CREATE NOTE
+      const newNote = {
+        id: Date.now().toString(),
+        title,
+        content,
+        date: new Date().toLocaleDateString(
+          "en-GB",
+          {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          }
+        ),
+      };
+
+      setNotes([newNote, ...notes]);
+    }
 
     setTitle("");
     setContent("");
 
     setShowEditor(false);
+  };
+
+  const openNewNote = () => {
+    setEditingId(null);
+
+    setTitle("");
+
+    setContent("");
+
+    setShowEditor(true);
   };
 
   const renderNoteCard = ({ item }: any) => (
@@ -169,14 +177,43 @@ export default function App() {
         {item.content}
       </Text>
 
-      <Text
-        style={[
-          styles.noteDate,
-          { color: theme.subtext },
-        ]}
-      >
-        {item.date}
-      </Text>
+      <View style={styles.cardFooter}>
+        <Text
+          style={[
+            styles.noteDate,
+            { color: theme.subtext },
+          ]}
+        >
+          {item.date}
+        </Text>
+
+        <Pressable
+          onPress={() => {
+            setTitle(item.title);
+
+            setContent(item.content);
+
+            setEditingId(item.id);
+
+            setShowEditor(true);
+          }}
+          style={[
+            styles.editButton,
+            {
+              backgroundColor:
+                theme.accent,
+            },
+          ]}
+        >
+          <Text
+            style={
+              styles.editButtonText
+            }
+          >
+            Edit
+          </Text>
+        </Pressable>
+      </View>
     </Pressable>
   );
 
@@ -198,11 +235,11 @@ export default function App() {
         }
       />
 
-      {/* ========================= */}
-      {/* NOTES SCREEN */}
-      {/* ========================= */}
-
       {!showEditor ? (
+        /* ========================= */
+        /* NOTES SCREEN */
+        /* ========================= */
+
         <View style={styles.screen}>
           {/* Header */}
           <View style={styles.header}>
@@ -265,9 +302,7 @@ export default function App() {
 
           {/* Add Button */}
           <Pressable
-            onPress={() =>
-              setShowEditor(true)
-            }
+            onPress={openNewNote}
             style={[
               styles.addButton,
               {
@@ -310,7 +345,7 @@ export default function App() {
         </View>
       ) : (
         /* ========================= */
-        /* NOTE EDITOR SCREEN */
+        /* EDITOR SCREEN */
         /* ========================= */
 
         <KeyboardAvoidingView
@@ -334,7 +369,9 @@ export default function App() {
             <Text
               style={styles.imageTitle}
             >
-              Write Your Thoughts ✍️
+              {editingId
+                ? "Edit Your Note ✏️"
+                : "Write Your Thoughts ✍️"}
             </Text>
           </ImageBackground>
 
@@ -387,9 +424,15 @@ export default function App() {
             style={styles.buttonRow}
           >
             <Pressable
-              onPress={() =>
-                setShowEditor(false)
-              }
+              onPress={() => {
+                setShowEditor(false);
+
+                setEditingId(null);
+
+                setTitle("");
+
+                setContent("");
+              }}
               style={StyleSheet.flatten(
                 [
                   styles.button,
@@ -426,7 +469,9 @@ export default function App() {
                   styles.buttonText
                 }
               >
-                Save
+                {editingId
+                  ? "Update"
+                  : "Save"}
               </Text>
             </Pressable>
           </View>
@@ -509,6 +554,25 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
 
+  cardFooter: {
+    marginTop: 10,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+
+  editButton: {
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 12,
+  },
+
+  editButtonText: {
+    color: "#FFFFFF",
+    fontWeight: "600",
+    fontSize: 13,
+  },
+
   editorContainer: {
     flex: 1,
     marginTop: 10,
@@ -527,7 +591,7 @@ const styles = StyleSheet.create({
   },
 
   imageTitle: {
-    color: "#FFFFFF",
+    color: "#000000",
     fontSize: 28,
     fontWeight: "700",
   },
